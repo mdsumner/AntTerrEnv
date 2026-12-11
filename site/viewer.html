@@ -35,7 +35,14 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 Units are taken from the processing scripts and not yet confirmed by the authors. Projection EPSG:3031; coordinates on hover are in metres.</p>
 <script src="catalogue.js"></script>
 <script type="module">
-import { fromUrl } from "https://cdn.jsdelivr.net/npm/geotiff@2.1.4-beta.0/+esm";
+import { fromUrl, addDecoder, BaseDecoder } from "https://cdn.jsdelivr.net/npm/geotiff@2.1.4-beta.0/+esm";
+import { ZSTDDecoder } from "https://cdn.jsdelivr.net/npm/zstddec@0.2.0/stream/+esm";
+// geotiff.js 2.1.4-beta.0 bundles zstddec 0.2.0-alpha.3, which truncates frames
+// that do not declare their decoded size (as GDAL writes them): use 0.2.0
+const zstd = new ZSTDDecoder();
+addDecoder(50000, () => zstd.init().then(() => class extends BaseDecoder {
+  decodeBlock(buffer) { return zstd.decode(new Uint8Array(buffer)).buffer; }
+}));
 const C = window.CATALOGUE, $ = id => document.getElementById(id);
 const DIMS = ["var", "domain", "gcm", "rcm", "period"];
 const series = C.series.map(s => s.split("/"));
