@@ -1,0 +1,438 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AntTerrClim file catalogue</title>
+<style>
+:root{--bg:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--part:#fff3d6;--miss:#fde3e3}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--part:#4a3a10;--miss:#4a1c1c}}
+body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px} h2{font-size:1.2rem;margin:40px 0 8px} h3{font-size:1rem;margin:28px 0 6px}
+p,li{max-width:70ch} .sub{color:var(--ink2)}
+code{font:13px ui-monospace,monospace;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;background:var(--surface);font-size:13px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
+td.wrap{white-space:normal;min-width:22ch}
+th{font-weight:600} td.na{color:var(--ink2)} td.part{background:var(--part)} td.miss{background:var(--miss)}
+nav a{margin-right:8px;white-space:nowrap} a{color:inherit}
+</style></head><body><main>
+<h1>AntTerrClim file catalogue</h1>
+<p class="sub">Draft. 3,807 GeoTIFFs, 719 MB, from a listing of the bucket on 2026-12-10.
+Built from file names only; no data file was read.</p>
+<p>Monthly and annual climatologies of Antarctic near-surface climate from regional climate models,
+on one 10 km grid (667 × 667 cells, EPSG:3031), for three 20-year periods.
+The files do not have a public address yet.</p>
+<h2>File names</h2>
+<p><code>AntTerrClim_&lt;variable&gt;_&lt;domain&gt;_&lt;gcm&gt;_&lt;rcm&gt;_&lt;period&gt;_&lt;MM&gt;.tif</code><br>
+Monthly files end in the month number, <code>01</code> to <code>12</code>; annual files (the bioclim variables) have no month field.
+Each file sits in <code>v1/&lt;variable&gt;/&lt;period&gt;/&lt;gcm&gt;/&lt;rcm&gt;/&lt;domain&gt;/</code>.</p>
+<ul>
+<li>Domains: <code>continent</code>, <code>icefree</code></li>
+<li>Periods: <code>1995-2014</code>, <code>2041-2060</code>, <code>2081-2100</code> (the first is historical, or evaluation for ERA5; the later two are SSP3-7.0)</li>
+<li>Model chains (driving model, regional model): <code>CESM2_HCLIM</code>, <code>CESM2_RACMO</code>, <code>ERA5_HCLIM</code>, <code>ERA5_MetUM</code>, <code>ERA5_RACMO</code>, <code>MPI-ESM1-2-LR_HCLIM</code>, <code>MPI-ESM1-2-LR_RACMO</code></li>
+</ul>
+<h2>Variables</h2>
+<p class="sub">Descriptions and units are taken from the processing scripts and the variable names, and are not yet confirmed by the authors. A blank unit is one not yet known.</p>
+<div class="scroll"><table><tr><th>Variable</th><th>Description</th><th>Units</th><th>Cadence</th><th>Domains</th><th>Files</th></tr>
+<tr><td><a href="#bio1"><code>bio1</code></a></td><td class="wrap">BIO1: Annual mean temperature (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio2"><code>bio2</code></a></td><td class="wrap">BIO2: Mean diurnal range (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio3"><code>bio3</code></a></td><td class="wrap">BIO3: Isothermality (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio4"><code>bio4</code></a></td><td class="wrap">BIO4: Temperature seasonality (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio5"><code>bio5</code></a></td><td class="wrap">BIO5: Max temperature of warmest month (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio6"><code>bio6</code></a></td><td class="wrap">BIO6: Min temperature of coldest month (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio7"><code>bio7</code></a></td><td class="wrap">BIO7: Temperature annual range (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio8"><code>bio8</code></a></td><td class="wrap">BIO8: Mean temperature of wettest quarter (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio9"><code>bio9</code></a></td><td class="wrap">BIO9: Mean temperature of driest quarter (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio10"><code>bio10</code></a></td><td class="wrap">BIO10: Mean temperature of warmest quarter (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio11"><code>bio11</code></a></td><td class="wrap">BIO11: Mean temperature of coldest quarter (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio12"><code>bio12</code></a></td><td class="wrap">BIO12: Annual precipitation (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio13"><code>bio13</code></a></td><td class="wrap">BIO13: Precipitation of wettest month (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio14"><code>bio14</code></a></td><td class="wrap">BIO14: Precipitation of driest month (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio15"><code>bio15</code></a></td><td class="wrap">BIO15: Precipitation seasonality (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio16"><code>bio16</code></a></td><td class="wrap">BIO16: Precipitation of wettest quarter (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio17"><code>bio17</code></a></td><td class="wrap">BIO17: Precipitation of driest quarter (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio18"><code>bio18</code></a></td><td class="wrap">BIO18: Precipitation of warmest quarter (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#bio19"><code>bio19</code></a></td><td class="wrap">BIO19: Precipitation of coldest quarter (WorldClim definition, predicts::bcvars)</td><td></td><td>annual</td><td>continent, icefree</td><td>30</td></tr>
+<tr><td><a href="#degday0"><code>degday0</code></a></td><td class="wrap">Total degree-days above 0 °C</td><td>°C day</td><td>monthly</td><td>continent, icefree</td><td>360</td></tr>
+<tr><td><a href="#degdayminus5"><code>degdayminus5</code></a></td><td class="wrap">Total degree-days above -5 °C</td><td>°C day</td><td>monthly</td><td>continent, icefree</td><td>360</td></tr>
+<tr><td><a href="#precipmean"><code>precipmean</code></a></td><td class="wrap">Mean daily precipitation</td><td>mm/day</td><td>monthly</td><td>continent, icefree</td><td>360</td></tr>
+<tr><td><a href="#preciptot"><code>preciptot</code></a></td><td class="wrap">Total precipitation</td><td>mm</td><td>monthly</td><td>continent, icefree</td><td>360</td></tr>
+<tr><td><a href="#relhumid"><code>relhumid</code></a></td><td class="wrap">Mean near-surface relative humidity</td><td>%</td><td>monthly</td><td>continent, icefree</td><td>360</td></tr>
+<tr><td><a href="#seaiceconc"><code>seaiceconc</code></a></td><td class="wrap">Mean sea ice concentration</td><td>%</td><td>monthly</td><td>continent</td><td>168</td></tr>
+<tr><td><a href="#seaiceconc15"><code>seaiceconc15</code></a></td><td class="wrap">Mean sea ice concentration within 15 km</td><td>%</td><td>monthly</td><td>icefree</td><td>168</td></tr>
+<tr><td><a href="#seaiceconc25"><code>seaiceconc25</code></a></td><td class="wrap">Mean sea ice concentration within 25 km</td><td>%</td><td>monthly</td><td>icefree</td><td>168</td></tr>
+<tr><td><a href="#seaiceconc50"><code>seaiceconc50</code></a></td><td class="wrap">Mean sea ice concentration within 50 km</td><td>%</td><td>monthly</td><td>icefree</td><td>168</td></tr>
+<tr><td><a href="#seaiceconc100"><code>seaiceconc100</code></a></td><td class="wrap">Mean sea ice concentration within 100 km</td><td>%</td><td>monthly</td><td>icefree</td><td>168</td></tr>
+<tr><td><a href="#seaiceconc200"><code>seaiceconc200</code></a></td><td class="wrap">Mean sea ice concentration within 200 km</td><td>%</td><td>monthly</td><td>icefree</td><td>168</td></tr>
+<tr><td><a href="#seaiceconc500"><code>seaiceconc500</code></a></td><td class="wrap">Mean sea ice concentration within 500 km</td><td>%</td><td>monthly</td><td>icefree</td><td>168</td></tr>
+<tr><td><a href="#seaicedist"><code>seaicedist</code></a></td><td class="wrap">Distance to sea ice (concentration of 15 % or more)</td><td></td><td>monthly</td><td>icefree</td><td>168</td></tr>
+<tr><td><a href="#seaiceedge"><code>seaiceedge</code></a></td><td class="wrap">Distance to the sea ice edge (open water, concentration below 15 %)</td><td></td><td>monthly</td><td>icefree</td><td>93</td></tr>
+</table></div>
+<h2>What is in the bucket</h2>
+<p>One cell is one series: a variable, domain, model chain and period, holding 12 monthly files or 1 annual file.
+839 of 855 series are complete. A cell reads <b>n/a</b> where that model chain has no run for the period.</p>
+<p>Variables with gaps: <a href="#seaiceconc"><code>seaiceconc</code></a> (1), <a href="#seaiceconc15"><code>seaiceconc15</code></a> (1), <a href="#seaiceconc25"><code>seaiceconc25</code></a> (1), <a href="#seaiceconc50"><code>seaiceconc50</code></a> (1), <a href="#seaiceconc100"><code>seaiceconc100</code></a> (1), <a href="#seaiceconc200"><code>seaiceconc200</code></a> (1), <a href="#seaiceconc500"><code>seaiceconc500</code></a> (1), <a href="#seaicedist"><code>seaicedist</code></a> (1), <a href="#seaiceedge"><code>seaiceedge</code></a> (8).</p>
+<h3 id="bio1"><code>bio1</code> <span class="sub">BIO1: Annual mean temperature (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio2"><code>bio2</code> <span class="sub">BIO2: Mean diurnal range (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio3"><code>bio3</code> <span class="sub">BIO3: Isothermality (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio4"><code>bio4</code> <span class="sub">BIO4: Temperature seasonality (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio5"><code>bio5</code> <span class="sub">BIO5: Max temperature of warmest month (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio6"><code>bio6</code> <span class="sub">BIO6: Min temperature of coldest month (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio7"><code>bio7</code> <span class="sub">BIO7: Temperature annual range (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio8"><code>bio8</code> <span class="sub">BIO8: Mean temperature of wettest quarter (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio9"><code>bio9</code> <span class="sub">BIO9: Mean temperature of driest quarter (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio10"><code>bio10</code> <span class="sub">BIO10: Mean temperature of warmest quarter (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio11"><code>bio11</code> <span class="sub">BIO11: Mean temperature of coldest quarter (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio12"><code>bio12</code> <span class="sub">BIO12: Annual precipitation (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio13"><code>bio13</code> <span class="sub">BIO13: Precipitation of wettest month (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio14"><code>bio14</code> <span class="sub">BIO14: Precipitation of driest month (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio15"><code>bio15</code> <span class="sub">BIO15: Precipitation seasonality (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio16"><code>bio16</code> <span class="sub">BIO16: Precipitation of wettest quarter (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio17"><code>bio17</code> <span class="sub">BIO17: Precipitation of driest quarter (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio18"><code>bio18</code> <span class="sub">BIO18: Precipitation of warmest quarter (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="bio19"><code>bio19</code> <span class="sub">BIO19: Precipitation of coldest quarter (WorldClim definition, predicts::bcvars)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">1/1</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td><td class="ok">1/1</td></tr>
+</table></div>
+<h3 id="degday0"><code>degday0</code> <span class="sub">Total degree-days above 0 °C</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="degdayminus5"><code>degdayminus5</code> <span class="sub">Total degree-days above -5 °C</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="precipmean"><code>precipmean</code> <span class="sub">Mean daily precipitation</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="preciptot"><code>preciptot</code> <span class="sub">Total precipitation</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="relhumid"><code>relhumid</code> <span class="sub">Mean near-surface relative humidity</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaiceconc"><code>seaiceconc</code> <span class="sub">Mean sea ice concentration</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>continent</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaiceconc15"><code>seaiceconc15</code> <span class="sub">Mean sea ice concentration within 15 km</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaiceconc25"><code>seaiceconc25</code> <span class="sub">Mean sea ice concentration within 25 km</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaiceconc50"><code>seaiceconc50</code> <span class="sub">Mean sea ice concentration within 50 km</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaiceconc100"><code>seaiceconc100</code> <span class="sub">Mean sea ice concentration within 100 km</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaiceconc200"><code>seaiceconc200</code> <span class="sub">Mean sea ice concentration within 200 km</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaiceconc500"><code>seaiceconc500</code> <span class="sub">Mean sea ice concentration within 500 km</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaicedist"><code>seaicedist</code> <span class="sub">Distance to sea ice (concentration of 15 % or more)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="ok">12/12</td></tr>
+</table></div>
+<h3 id="seaiceedge"><code>seaiceedge</code> <span class="sub">Distance to the sea ice edge (open water, concentration below 15 %)</span></h3><div class="scroll"><table>
+<tr><th rowspan=2>Model chain</th><th colspan=3>icefree</th></tr>
+<tr><th>1995-2014</th><th>2041-2060</th><th>2081-2100</th></tr>
+<tr><th>CESM2 / HCLIM</th><td class="ok">12/12</td><td class="ok">12/12</td><td class="miss">missing</td></tr>
+<tr><th>CESM2 / RACMO</th><td class="ok">12/12</td><td class="part">partial 9/12</td><td class="miss">missing</td></tr>
+<tr><th>ERA5 / HCLIM</th><td class="miss">missing</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / MetUM</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>ERA5 / RACMO</th><td class="ok">12/12</td><td class="na" title="this model chain has no run for this period">n/a</td><td class="na" title="this model chain has no run for this period">n/a</td></tr>
+<tr><th>MPI-ESM1-2-LR / HCLIM</th><td class="ok">12/12</td><td class="miss">missing</td><td class="miss">missing</td></tr>
+<tr><th>MPI-ESM1-2-LR / RACMO</th><td class="ok">12/12</td><td class="miss">missing</td><td class="miss">missing</td></tr>
+</table></div>
+<p class="sub">Generated by <code>site/build.py</code> from <code>site/manifest.tsv</code>.</p></main></body></html>
