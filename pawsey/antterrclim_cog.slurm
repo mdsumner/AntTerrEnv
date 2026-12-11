@@ -32,9 +32,10 @@ set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 SRC_REMOTE=${SRC_REMOTE:-cpatterson:aadc-eds/45d3d5d3-c732-412f-a05b-683d35489515/v1}
 DST_REMOTE=${DST_REMOTE:-pawsey1197:aad-derived/antterrclim}
-rclone lsf "$SRC_REMOTE" --max-depth 1 > /dev/null || { echo "antterrclim-cog: cannot list $SRC_REMOTE (is the rclone remote set up?)" >&2; exit 1; }
 command -v singularity > /dev/null || module load "${SINGULARITY_MODULE:-singularity/4.3.5-slurm}"
 command -v rclone > /dev/null || module load "${RCLONE_MODULE:-rclone/1.68.1}"
+command -v rclone > /dev/null || { echo "antterrclim-cog: no rclone (set RCLONE_MODULE)" >&2; exit 1; }
+rclone lsf "$SRC_REMOTE" --max-depth 1 > /dev/null || { echo "antterrclim-cog: cannot list $SRC_REMOTE (is the rclone remote set up?)" >&2; exit 1; }
 WORK=${WORK:-$MYSCRATCH/antterrclim}
 SIF=${SIF:-$MYSOFTWARE/sif_lib/gdal-r-python-extras_2026-10-25.sif}
 mkdir -p "$WORK/original/v1" "$WORK/cog/v1"
