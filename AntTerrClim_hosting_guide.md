@@ -8,7 +8,7 @@ can run yourself or hand back to us.
 
 | What | Where | Public |
 |---|---|---|
-| Your upload (7,074 GeoTIFFs) | AADC bucket, `aadc-eds/45d3d5d3-c732-412f-a05b-683d35489515/v1/` | no |
+| Your upload (7,074 GeoTIFFs) | AADC upload area, `aadc-eds/45d3d5d3-c732-412f-a05b-683d35489515/v1/` | no (embargoed) |
 | The same files, unchanged | Acacia, `aad-derived/antterrclim/original/v1/` | yes |
 | The same files as COGs | Acacia, `aad-derived/antterrclim/cog/v1/` | yes |
 | Catalogue and viewer | https://mdsumner.github.io/AntTerrEnv/ | yes |
@@ -16,8 +16,8 @@ can run yourself or hand back to us.
 
 The public address of the COGs is
 `https://projects.pawsey.org.au/aad-derived/antterrclim/cog/v1/`. The long
-identifier in the AADC path is the AADC's own id for the dataset, not
-something we chose.
+identifier in the AADC path is the AADC's id for the dataset record (named
+"AntTerrClim" there), not something we chose.
 
 ## Your four questions
 
@@ -38,23 +38,39 @@ Nothing in the pages depends on which account hosts them.
 
 ### 2. Would it link to the AADC bucket in the long run?
 
-It can, but not yet: the AADC bucket refuses requests made without
-credentials (checked 2026-12-14), and a public site and public users need
-anonymous reads. Two things have to be true of the AADC copy before the site
-can point at it:
+Yes, once the AADC record is public. No key is needed for reading single
+files: the AADC has a download address for every file of a public dataset,
 
-- anyone can read the files by plain HTTPS address, without logging in;
-- the server allows requests from web pages on other sites (CORS), which
-  the in-browser viewer needs. Downloads and R or Python do not need this.
+```
+https://data.aad.gov.au/eds/api/dataset/<dataset id>/object/download?prefix=<path in the dataset>
+```
 
-This is the question to put to the AADC: when the dataset is published, are
-the files readable anonymously at a stable address, and can CORS be enabled?
-If yes, the switch is one line (`DATA_BASE_URL` in `site/build.py`). If no,
-the AADC record stays the citable deposit and Acacia stays the access copy;
-the record can list the Acacia address and the site.
+which answers anyone, without a login, by redirecting to a signed address
+that it generates on the spot (valid 24 hours). It also allows requests from
+web pages on other sites, so the in-browser viewer can use it. The Antarctic
+ecosystems explorer (https://mdsumner.github.io/Antarctica) reads the
+Antarctic Ecosystem Inventory this way. The two-week key sent by email is
+for the other kind of access: listing the bucket and bulk copying with S3
+tools.
+
+For AntTerrClim this does not work yet (checked 2026-12-14). The record
+exists (dataset id `45d3d5d3-c732-412f-a05b-683d35489515`, approved) but its
+visibility is "embargoed", and the download address returns an error. When
+the embargo is lifted it should work the same way as the inventory, and the
+site can then point at the AADC. That is a small change to how the site
+builds addresses, not just a new base address.
+
+Two things to confirm with the AADC at that point:
+
+- that the published files keep the upload's folder layout, so the path
+  after `prefix=` is the one we know;
+- whether there is a public way to list the files. If not, the site's
+  `manifest.tsv` is the list, and a whole-folder download (the first example
+  under 4) stays an Acacia feature or needs the emailed key.
 
 Acacia is project storage on Pawsey, not an archive. It is fine as the
-working public copy, but the AADC is the copy with a long-term commitment.
+working public copy, and is what the site uses until the embargo is lifted;
+the AADC is the copy with a long-term commitment.
 
 ### 3. Should the files be re-uploaded to the AADC as COGs?
 
@@ -72,10 +88,17 @@ What the COG rewrite changed, and what it did not:
 - They use ZSTD compression. Current GDAL, terra and rasterio read it; very
   old installations may not.
 
-Timing matters. Before the AADC record is published, nothing refers to the
-AADC files, so replacing `v1/` in place is harmless. After publication, a
-changed file should go under a new folder (`v2/`) and never over an existing
-one. So: confirm units first (below), then upload once.
+Timing matters. While the AADC record is embargoed, nothing refers to the
+AADC files, so replacing them is harmless. So: confirm units first (below),
+then upload once.
+
+The `v1/` folder can be dropped in that final upload, so the published paths
+start at the variable (`temp/1995-2014/...`). The folder was there so that a
+corrected file would get a new address instead of replacing an old one. In
+the published form the AADC dataset id can do that job, provided a corrected
+release becomes a new AADC record with its own id and DOI, and files are not
+replaced inside a published record. That is worth confirming with the AADC.
+If files can change in place, keep `v1/`.
 
 ### 4. Can users be shown how to pick out the files they want?
 
@@ -132,8 +155,9 @@ dimensions), so users open one address instead of building file lists.
 2. **Settle the ERA5/HCLIM gaps.** It has no files for the nine sea ice
    variables or for `solarnetmean` and `solarnettot`. Either upload them or
    tell us they do not exist, and the site will say so.
-3. **Ask the AADC** the two questions under 2, and whether replacing `v1/`
-   before publication is acceptable to them.
+3. **Ask the AADC** whether replacing the upload with the COGs before the
+   embargo is lifted is acceptable to them, how a later correction would be
+   released (under 3), and the two points under 2.
 4. **Upload the COGs to the AADC**, once 1 to 3 are settled. The upload
    credentials we used expire on 2026-12-22; later uploads need new ones.
 5. **Move the site** to `patch105/AntTerrClim` and add the "Get the data"
